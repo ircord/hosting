@@ -30,7 +30,7 @@
 {{- if .Values.fileHost.enabled }}
 {{- $_ := set $backend "IRCORD_FILEHOST_SERVE" "true" -}}
 {{- end }}
-{{- if and .Values.voice.enabled .Values.voice.channels }}
+{{- if and .Values.voice.enabled .Values.voice.media.enabled }}
 {{- $_ := set $backend "IRCORD_VOICE_URL" (printf "http://%s-livekit:7880" $name) -}}
 {{- $_ := set $backend "IRCORD_VOICE_CHANNELS" (join "," .Values.voice.channels) -}}
 {{- end }}
@@ -89,7 +89,7 @@ spec:
               value: {{ $value | toString | quote }}
             {{- end }}
             {{- if eq $component "backend" }}
-            {{- if and $root.Values.voice.enabled $root.Values.voice.channels }}
+            {{- if and $root.Values.voice.enabled $root.Values.voice.media.enabled }}
             {{- include "ircord.voiceCredentials" $root | nindent 12 }}
             {{- end }}
             {{- if ne $root.Values.media.mode "disabled" }}
