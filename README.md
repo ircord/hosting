@@ -162,6 +162,12 @@ comma-separated list of channels to import when the backend first creates its ca
 Set `LIVEKIT_KEYS` in `voice.env` to a mapping in the form `api-key: api-secret`.
 Start with `docker compose --profile voice up -d --wait`.
 The default bind and advertised media address are loopback for local testing.
+Some browsers, headless Chrome among them, never finish connecting to a loopback media address.
+If calls stay stuck connecting, set `IRCORD_VOICE_MEDIA_ADDRESS` and `IRCORD_VOICE_BIND_ADDRESS`
+to a host-only interface address, such as the Docker bridge, and set `IRCORD_VOICE_LOOPBACK=false`.
+
+The room bitrate caps the audio encoder. LiveKit also sends redundant audio (RED), so plan for
+about 1.5 times the room bitrate per speaker on the wire.
 
 ## Server-owner moderation
 
